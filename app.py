@@ -58,7 +58,7 @@ modules = [
     },
     {"id": 3, "title": "Wi-Fi safety", "questions": []},
     {"id": 4, "title": "Social Media", "questions": []},
-    {"id": 3, "title": "Device Security", "questions": []},
+    {"id": 5, "title": "Device Security", "questions": []},
 ]
 
 #progress stats - store in memory so resets after an app restart
@@ -83,15 +83,20 @@ def modules_page(): #page displaying modules and level/xp bar
     buttons = []
     for module in modules:
         locked = module["id"] not in progress_stats["unlocked"]
-        label = module["title"] + "(Locked)" if locked else module["title"]
-        buttons.append({"label": label, "value": module["id"], "disabled": locked})
+        label = module["title"] + " (Locked)" if locked else module["title"]
+        buttons.append({"label": label, "value": module["id"], "color": "secondary" if locked else "primary"})
 
-        return actions("Modules", buttons=buttons)
+    return actions("Modules", buttons=buttons)
 
-def main(): #define main page
+def main(): #app loop
     while True:
         module_id = modules_page()
-        toast(f"You picked module {module_id}")
+
+        #block to prevent locked modules from being opened
+        if module_id not in progress_stats["unlocked"]:
+            toast("Locked - pass prior module to unlock!")
+            continue
+
 
 
 
