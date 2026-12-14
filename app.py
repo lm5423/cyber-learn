@@ -1,6 +1,6 @@
 import pywebio
 from pywebio import start_server
-from pywebio.input import actions
+from pywebio.input import actions, input_group, radio
 from pywebio.output import put_markdown, put_processbar, clear, toast
 
 #data for quizzes
@@ -73,6 +73,13 @@ xp_per_level = 50
 def get_level(xp): #function to return the users level from their total xp
     return xp//xp_per_level + 1
 
+def mark_quiz(questions, user_answers): #function to return how many correct answers
+    score = 0
+    for question, answer in zip(questions, user_answers): #zip to match each question with the user answer
+        if answer == question["answer"]:
+            score += 1
+        return score
+
 def modules_page(): #page displaying modules and level/xp bar
     clear()
     put_markdown("# Cyber Learn")
@@ -87,6 +94,20 @@ def modules_page(): #page displaying modules and level/xp bar
         buttons.append({"label": label, "value": module["id"], "color": "secondary" if locked else "primary"})
 
     return actions("Modules", buttons=buttons)
+
+def quiz_page(module): #displays all of the questions in the module and returns user answers
+    clear()
+    put_markdown(f"# {module['title']} Quiz")
+
+    #add input buttons for each question
+    inputs = []
+    for i,q in enumerate(module["questions"]):
+        inputs.append(radio(q["question"], options=q["options"], name=str(i), required=True))
+
+    answers = input_group("Answer each question and then press the Submit button", inputs)
+
+    #turn answers into a list in order of questions
+    return [answers[str(i)] for i in range(len(module["questions"]))]
 
 def main(): #app loop
     while True:
