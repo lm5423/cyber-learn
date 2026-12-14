@@ -80,6 +80,17 @@ def mark_quiz(questions, user_answers): #function to return how many correct ans
             score += 1
     return score
 
+def update_progress(module_id, score, total): #adds xp after each quiz and if passed, unlocks the next one
+    progress_stats["xp"] += score * xp_per_correct
+
+    passed = score / total * 100 >= pass_score
+    if passed:
+        if module_id not in progress_stats["passed"]:
+            progress_stats["passed"].append(module_id)
+        next_id = module_id + 1
+        if next_id <= len(modules) and next_id not in progress_stats["unlocked"]:
+            progress_stats["unlocked"].append(next_id)
+        return passed
 def modules_page(): #page displaying modules and level/xp bar
     clear()
     put_markdown("# Cyber Learn")
@@ -147,7 +158,7 @@ def main(): #app loop
         while True:
             user_answers = quiz_page(module)
             score = mark_quiz(module["questions"], user_answers)
-            passed = score / len(module["questions"]) * 100 >= pass_score
+            passed = update_progress(module_id, score, len(module["questions"]))
             choice = results_page(module, user_answers, score, passed)
             if choice == "back":
                 break
