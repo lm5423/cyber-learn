@@ -60,6 +60,12 @@ modules = [
     {"id": 3, "title": "Device Security", "questions": []},
 ]
 
+#progress stats - store in memory so resets after an app restart
+
+pass_score = 65
+xp_per_correct = 10
+
+progress_stats = {"xp": 0, "unlocked": [1], "passed": []}
 
 def main(): #define main page
     put_markdown("Cyber Learn")
