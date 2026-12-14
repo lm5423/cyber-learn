@@ -28,7 +28,7 @@ modules = [
                 "info": "Leaked passwords get tried on other sites so change it everywhere."
             },
             {
-                "question": "Which one of your accounts would be mot important to protect with a strong password?",
+                "question": "Which one of your accounts would be most important to protect with a strong password?",
                 "options": ["Your email account", "Your uber eats account", "A takeway app", "A gaming account"],
                 "answer": "Your email account",
                 "info": "Your email can be used to reset passwords alongside containing sensitive information."
@@ -78,7 +78,7 @@ def mark_quiz(questions, user_answers): #function to return how many correct ans
     for question, answer in zip(questions, user_answers): #zip to match each question with the user answer
         if answer == question["answer"]:
             score += 1
-        return score
+    return score
 
 def modules_page(): #page displaying modules and level/xp bar
     clear()
@@ -117,6 +117,14 @@ def main(): #app loop
         if module_id not in progress_stats["unlocked"]:
             toast("Locked - pass prior module to unlock!")
             continue
+
+        module = modules[module_id -1] #so ids match the list order
+
+        #this block displays quix, marks the answers and displays the final score
+        user_answers = quiz_page(module)
+        score = mark_quiz(module["questions"], user_answers)
+        toast(f"you scored {score}/{len(module['questions'])}")
+
 
 
 
