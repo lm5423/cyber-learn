@@ -163,12 +163,5 @@ def main(): #app loop
             if choice == "back":
                 break
 
-
-
-
-
-
-
-
 if __name__ == "__main__":
     start_server(main, port=8080,debug=True)
