@@ -1,6 +1,7 @@
 import pywebio
 from pywebio import start_server
-from pywebio.output import put_markdown
+from pywebio.input import actions
+from pywebio.output import put_markdown, put_processbar, clear, toast
 
 #data for quizzes
 modules = [
@@ -23,8 +24,8 @@ modules = [
             {
                 "question": "What should you do if a website you use has been involved in a data breach?",
                 "options": ["Nothing", "Change your password for the site, along with anywhere you used the same one", "Delete your account on the website", "Send an angry email to the company asking why they had a data breach"],
-                "answer": "Use a password manager",
-                "info": "Password managers safely and securely store your passwords so you dont have to remember them."
+                "answer": "Change your password for the site, along with anywhere you used the same one",
+                "info": "Leaked passwords get tried on other sites so change it everywhere."
             },
             {
                 "question": "Which one of your accounts would be mot important to protect with a strong password?",
@@ -67,9 +68,31 @@ xp_per_correct = 10
 
 progress_stats = {"xp": 0, "unlocked": [1], "passed": []}
 
+xp_per_level = 50
+
+def get_level(xp): #function to return the users level from their total xp
+    return xp//xp_per_level + 1
+
+def modules_page(): #page displaying modules and level/xp bar
+    clear()
+    put_markdown("# Cyber Learn")
+    put_markdown(f"**Level {get_level(progress_stats['xp'])}** - {progress_stats['xp']} XP") #displays level and current xp
+
+    put_processbar("xp", init=(progress_stats["xp"] % xp_per_level) / xp_per_level)
+
+    buttons = []
+    for module in modules:
+        locked = module["id"] not in progress_stats["unlocked"]
+        label = module["title"] + "(Locked)" if locked else module["title"]
+        buttons.append({"label": label, "value": module["id"], "disabled": locked})
+
+        return actions("Modules", buttons=buttons)
+
 def main(): #define main page
-    put_markdown("Cyber Learn")
-    put_markdown("Modules")
+    while True:
+        module_id = modules_page()
+        toast(f"You picked module {module_id}")
+
 
 
 
