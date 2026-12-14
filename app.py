@@ -16,15 +16,51 @@ modules = [
             },
             {
                 "question": "What is the best way to keep track of your passwords?",
-                "options": ["Write them in a notebook", "", "qwerty12345", "hello-dog-monkey-spain"],
-                "answer": "hello-dog-monkey-spain",
-                "info": "Passwords consisting of 3 or more random words are both secure and easy to remember."
+                "options": ["Write them in a notebook", "Use the same password everywhere", "Save them in an online document", "Use a password manager"],
+                "answer": "Use a password manager",
+                "info": "Password managers safely and securely store your passwords so you dont have to remember them."
+            },
+            {
+                "question": "What should you do if a website you use has been involved in a data breach?",
+                "options": ["Nothing", "Change your password for the site, along with anywhere you used the same one", "Delete your account on the website", "Send an angry email to the company asking why they had a data breach"],
+                "answer": "Use a password manager",
+                "info": "Password managers safely and securely store your passwords so you dont have to remember them."
+            },
+            {
+                "question": "Which one of your accounts would be mot important to protect with a strong password?",
+                "options": ["Your email account", "Your uber eats account", "A takeway app", "A gaming account"],
+                "answer": "Your email account",
+                "info": "Your email can be used to reset passwords alongside containing sensitive information."
             },
 
 
-        ]
-    }
+        ],
+    },
+    {
+        "id": 2,
+        "title": "Phishing",
+        "questions": [
+            {
+                "question": "You have just recieved an email saying your student finance account will be shut unless you click a link, what do you do?",
+                "options": ["Click the link", "Share the email to your friends as they need to know", "Dont click the link and report the email", "Ignore the email"],
+                "answer": "Dont click the link and report the email",
+                "info": "Scammers often use urgent threats to get you to click on links without thinking properly."
+            },
+            {
+                "question": "How can you check where a link goes before clicking on it?",
+                "options": ["Click the link and quickly close it", "Open it if the email looks real",
+                            "Send it to a friend to open first", "Hover over it to see the real address"],
+                "answer": "Hover over it to see the real address",
+                "info": "A link can be disguised and hovering over it can show the real address.",
+            },
+        ],
+    },
+    {"id": 3, "title": "Wi-Fi safety", "questions": []},
+    {"id": 4, "title": "Social Media", "questions": []},
+    {"id": 3, "title": "Device Security", "questions": []},
 ]
+
+
 def main(): #define main page
     put_markdown("Cyber Learn")
     put_markdown("Modules")
