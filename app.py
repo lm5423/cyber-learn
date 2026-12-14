@@ -1,7 +1,7 @@
 import pywebio
 from pywebio import start_server
 from pywebio.input import actions, input_group, radio
-from pywebio.output import put_markdown, put_processbar, clear, toast
+from pywebio.output import put_markdown, put_processbar, clear, toast, put_success, put_error
 
 #data for quizzes
 modules = [
@@ -109,6 +109,29 @@ def quiz_page(module): #displays all of the questions in the module and returns 
     #turn answers into a list in order of questions
     return [answers[str(i)] for i in range(len(module["questions"]))]
 
+def results_page(module, user_answers, score, passed): #function to display score, xp, pass or fail and information for incorrect answers
+    clear()
+    total = len(module["questions"])
+    put_markdown(f"# {module['title']} Results")
+    put_markdown(f"## You scored {score}/{total} ({round(score/total *100)}%)")
+    put_markdown(f"**+{score * xp_per_correct} XP**")
+
+    #display pass or fail messages
+    if passed:
+        if module["id"] < len(modules):
+            put_success(f"Passed! {modules[module['id']]['title']} is now unlocked.")
+        else:
+            put_success("Passed!")
+    else:
+        put_error(f"not passed - you need {pass_score}% to unlock the next module.")
+
+    #display information for each incorrect answer
+    for question, answer in zip(module["questions"], user_answers):
+        if answer != question["answer"]:
+            put_markdown(f"**{question['question']}**\n\nYou answered: {answer}\n\nCorrect answer: {question['answer']}\n\n*{question['info']}*")
+
+    return actions("", buttons=[{"label": "Retake quiz", "value": "retake"}, {"label": "Back to the modules", "value": "back"}])
+
 def main(): #app loop
     while True:
         module_id = modules_page()
@@ -120,10 +143,16 @@ def main(): #app loop
 
         module = modules[module_id -1] #so ids match the list order
 
-        #this block displays quix, marks the answers and displays the final score
-        user_answers = quiz_page(module)
-        score = mark_quiz(module["questions"], user_answers)
-        toast(f"you scored {score}/{len(module['questions'])}")
+        #this block displays quiz, marks the answers and displays the final score
+        while True:
+            user_answers = quiz_page(module)
+            score = mark_quiz(module["questions"], user_answers)
+            passed = score / len(module["questions"]) * 100 >= pass_score
+            choice = results_page(module, user_answers, score, passed)
+            if choice == "back":
+                break
+
+
 
 
 
