@@ -1,5 +1,11 @@
 #Cyber Learn - KV6014 Group LB3
 
+##Challenge and Route
+
+Challenge 3 - Cybersecurity Engagement
+
+Route A (Design-led)
+
 ##About
 
 Cyber Learn is a web app designed for first-year students who are not familiar with cybersecurity.
